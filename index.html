@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proof of Work – Yash Singh Kuwarbi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: #E8E6E0;
+    --accent: #2D6AF6;
+    --accent-light: #EEF3FE;
+    --ink: #111111;
+    --ink-2: #444444;
+    --ink-3: #888888;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --green: #1A8A4A;
+    --green-bg: #EDFBF3;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 48px 32px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-left .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header-left h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .header-right .period {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--ink);
+    color: #fff;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .header-right .contacts {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .header-right .contacts a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-bottom: 16px;
+  }
+
+  /* ── METRICS GRID ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+  .metric-card .num {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-card .num.green { color: var(--green); }
+  .metric-card .desc {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+
+  /* ── EXPERIENCE BLOCK ── */
+  .exp-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+  }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .exp-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .exp-company {
+    color: var(--accent);
+    font-size: 13px;
+  }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .exp-bullets li {
+    padding-left: 16px;
+    position: relative;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+    line-height: 1.5;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 1px;
+  }
+  .highlight {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── PROJECT BLOCK (Docsy featured) ── */
+  .project-featured {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .project-name span {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-3);
+    margin-left: 6px;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+  .tag.new {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* ── DSA / CP ROW ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .info-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+  }
+  .info-block .block-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .info-block p {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .mono-stat {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .header-right { text-align: left; }
+  }
+
+  @media print {
+    body { padding: 24px; background: #fff; }
+    .exp-block, .project-featured, .metric-card, .info-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="label">Proof of Work</div>
+    <h1>Yash Singh Kuwarbi</h1>
+  </div>
+  <div class="header-right">
+    <div class="period">Jul 2025 – Jul 2026</div>
+    <div class="contacts">
+      kuwarbiyash@gmail.com &nbsp;·&nbsp; New Delhi, India<br>
+      <a href="https://www.linkedin.com/in/yash-kuwarbi">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/freakyash11">GitHub</a> &nbsp;·&nbsp; <a href="https://leetcode.com/u/kuwarbiyash/">LeetCode</a> &nbsp;·&nbsp; <a href="https://codolio.com/profile/yashkuwarbi">Codolio</a>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY METRICS -->
+<div class="section">
+  <div class="section-title">Engineering Activity at a Glance</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="num">531</div>
+      <div class="desc">GitHub contributions<br>Jul 2025 – Jul 2026</div>
+    </div>
+    <div class="metric-card">
+      <div class="num">804</div>
+      <div class="desc">DSA problems solved<br>LeetCode + competitive platforms</div>
+    </div>
+    <div class="metric-card">
+      <div class="num green">595</div>
+      <div class="desc">Global rank<br>CodeChef Starters 226 (Rated)</div>
+    </div>
+    <div class="metric-card">
+      <div class="num">3</div>
+      <div class="desc">Production projects shipped<br>Docsy · PrepMe · Horizone</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFESSIONAL EXPERIENCE (IN PERIOD) -->
+<div class="section">
+  <div class="section-title">Professional Experience (Within Period)</div>
+
+  <div class="exp-block">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Software Developer Intern &nbsp;<span class="exp-company">SaralGroups</span></div>
+      </div>
+      <div class="exp-date">Jul 2025 – Oct 2025</div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Integrated REST APIs and Strapi backend for <span class="highlight">Ty-Char</span>, cutting page load time by <span class="highlight">25%</span> and enabling mentor scheduling for <span class="highlight">100+ users</span>.</li>
+      <li>Built mentor availability and meeting management system, improving scheduling workflow efficiency.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FLAGSHIP PROJECT -->
+<div class="section">
+  <div class="section-title">Flagship Project</div>
+
+  <div class="project-featured">
+    <div class="project-header">
+      <div class="project-name">Docsy <span>— Collaborative AI-Based Word Processor</span></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="https://github.com/freakyash11/docsy" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;">GitHub ↗</a>
+        <a href="https://docsy-client.vercel.app/" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;">Live ↗</a>
+      </div>
+    </div>
+
+    <div class="tag-row">
+      <span class="tag">MERN Stack</span>
+      <span class="tag">Socket.IO</span>
+      <span class="tag">Redis</span>
+      <span class="tag">BullMQ</span>
+      <span class="tag">OpenRouter AI</span>
+      <span class="tag">Clerk</span>
+      <span class="tag new">★ AI features added</span>
+    </div>
+
+    <div class="project-desc">
+      <ul class="exp-bullets" style="margin-bottom:10px;">
+        <li>Architected a real-time collaborative engine using <span class="highlight">Socket.IO + Redis pub/sub</span> for multi-instance scaling, with socket tombstones for user presence tracking.</li>
+        <li>Engineered an async version control system via <span class="highlight">BullMQ background workers</span>, offloading snapshot processing and supporting document restoration up to <span class="highlight">100 versions</span>.</li>
+        <li>Secured with <span class="highlight">Clerk role-based authentication</span> and integrated OpenRouter with automated LLM fallbacks for contextual AI actions.</li>
+      </ul>
+
+      <strong style="font-size:12px;">AI Features (Previously Added):</strong>
+      <div class="tag-row" style="margin-top:6px;margin-bottom:12px;">
+        <span class="tag new">Doc Summarization</span>
+        <span class="tag new">Grammar Correction</span>
+        <span class="tag new">Translation</span>
+        <span class="tag new">Tone Transformation</span>
+      </div>
+
+      <strong style="font-size:12px;">This Month — Version History & Snapshot System:</strong>
+      <ul class="exp-bullets" style="margin-top:8px;margin-bottom:12px;">
+        <li>Designed and implemented <span class="highlight">Version model, versionQueue, and versionWorker</span> for async snapshot processing via BullMQ.</li>
+        <li>Built version snapshot processor and document version REST endpoints with a full <span class="highlight">restore flow</span>.</li>
+        <li>Enforced a <span class="highlight">rolling limit of 100 versions per document</span> to manage storage efficiently.</li>
+        <li>Built <span class="highlight">Version History UI</span> with real-time collaborator sync on restore — all active users see the state update instantly.</li>
+      </ul>
+
+      <strong style="font-size:12px;">In Progress — File Storage Integration:</strong>
+      <ul class="exp-bullets" style="margin-top:8px;">
+        <li>Evaluating <span class="highlight">Cloudinary vs AWS S3</span> for image hosting from the editor.</li>
+        <li>Implementing image upload from editor, URL storage in documents, delete/replace support, and collaboration-safe upload flow.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- DSA + CP -->
+<div class="section">
+  <div class="section-title">Problem Solving & Competitive Programming</div>
+  <div class="two-col">
+    <div class="info-block">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div class="block-title" style="margin-bottom:0;margin-right:12px;">Data Structures & Algorithms</div>
+        <a href="https://codolio.com/profile/yashkuwarbi" style="font-family:var(--mono);font-size:10px;color:var(--accent);text-decoration:none;white-space:nowrap;">Codolio Profile ↗</a>
+      </div>
+      <p>
+        <span class="mono-stat">804</span> problems solved across LeetCode and competitive platforms.<br><br>
+        <span class="mono-stat">24</span> problems this month — deep revision of <span class="highlight">Graph algorithms</span> and started <span class="highlight">Dynamic Programming</span>.
+      </p>
+    </div>
+    <div class="info-block">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div class="block-title" style="margin-bottom:0;">Competitive Programming</div>
+        <a href="https://www.codechef.com/users/kuwarbiyash" style="font-family:var(--mono);font-size:10px;color:var(--accent);text-decoration:none;">CodeChef Profile ↗</a>
+      </div>
+      <p>
+        Achieved <span class="mono-stat">Global Rank 595</span> in CodeChef Starters 226 (Rated contest).<br><br>
+        Ongoing participation across rating contests with consistent practice on algorithmic problem sets.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CS FUNDAMENTALS -->
+<div class="section">
+  <div class="section-title">CS Fundamentals Studied</div>
+  <div class="two-col" style="margin-bottom:10px;">
+    <div class="info-block">
+      <div class="block-title">Computer Networks (CN) — Completed</div>
+      <p>OSI & TCP/IP models, IP addressing & subnetting, TCP/UDP, DNS, HTTP/HTTPS, routing protocols, and network security fundamentals.</p>
+    </div>
+    <div class="info-block">
+      <div class="block-title">Operating Systems (OS) — Completed</div>
+      <p>Process & thread management, CPU scheduling, deadlocks, memory management, virtual memory, file systems, and synchronization primitives.</p>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="info-block">
+      <div class="block-title">Database Management Systems (DBMS) — Completed</div>
+      <p>Relational model, SQL, normalization (1NF–BCNF), transactions & ACID properties, indexing, query optimization, and concurrency control.</p>
+    </div>
+    <div class="info-block">
+      <div class="block-title">Object Oriented Programming (OOPs) — Completed</div>
+      <p>Classes & objects, encapsulation, abstraction, inheritance, polymorphism, method overloading & overriding, and design principles (SOLID).</p>
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="section">
+  <div class="section-title">Core Technical Skills</div>
+  <div class="info-block" style="line-height:2;">
+    <div class="tag-row" style="flex-wrap:wrap;">
+      <span class="tag">React / Next.js</span>
+      <span class="tag">Node.js / Express</span>
+      <span class="tag">MongoDB</span>
+      <span class="tag">SQL / Drizzle ORM</span>
+      <span class="tag">Redis</span>
+      <span class="tag">Socket.IO</span>
+      <span class="tag">BullMQ</span>
+      <span class="tag">Strapi</span>
+      <span class="tag">Docker</span>
+      <span class="tag">GitHub Actions</span>
+      <span class="tag">Cloudflare</span>
+      <span class="tag">Python</span>
+      <span class="tag">GraphQL</span>
+      <span class="tag">Tailwind CSS</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Yash Singh Kuwarbi &nbsp;·&nbsp; kuwarbiyash@gmail.com &nbsp;·&nbsp; B.Tech ECE, BPIT (2022–2026)</span>
+  <span>Updated July 2026</span>
+</div>
+
+</body>
+</html>
